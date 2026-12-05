@@ -1,0 +1,62 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>WinWizard</RootNamespace>
+		<AssemblyName>WinWizard</AssemblyName>
+
+		<PackageId>WinWizard</PackageId>
+		<Version>1.0.0</Version>
+		<Authors>shadudiix</Authors>
+		<Company>shadudiix</Company>
+		<Product>WinWizard</Product>
+		<Title>WinWizard</Title>
+		<Description>A lightweight, designer-friendly Wizard control for Windows Forms on .NET 8 and later. Supports linear and branching (group-based) navigation, cancellable navigation events, reactive streams, and Visual Studio designer support.</Description>
+		<PackageTags>winforms;wizard;control;ui;dotnet;windows-forms;stepper;designer</PackageTags>
+		<Copyright>Copyright (c) shadudiix 2026</Copyright>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageProjectUrl>https://github.com/shadyelmaadawy/win-wizard</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/shadyelmaadawy/win-wizard</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<RepositoryBranch>master</RepositoryBranch>
+		<PackageReleaseNotes>Initial release.</PackageReleaseNotes>
+
+		<!-- ===== Build / pack options ===== -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);CS1591</NoWarn>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<EmbedUntrackedSources>true</EmbedUntrackedSources>
+		<ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+		<Deterministic>true</Deterministic>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- DisposeWith (System.Reactive.Disposables.Fluent) requires 6.1.0 or later -->
+		<PackageReference Include="System.Reactive" Version="6.1.0" />
+
+		<!--
+      Designer SDK used by BaseWizardDesigner, the collection editors, etc.
+      Keep the SAME reference/version you already use in your current project.
+      PrivateAssets="all" keeps it from flowing to the package consumers.
+    -->
+		<PackageReference Include="Microsoft.WinForms.Designer.SDK" Version="1.6.0" PrivateAssets="all" />
+
+		<!-- Source Link: makes debugging into the package from GitHub possible -->
+		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="all" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Files packed into the .nupkg -->
+		<None Include="..\README.md" Pack="true" PackagePath="\" />
+		<None Include="icon.png" Pack="true" PackagePath="\" />
+	</ItemGroup>
+
+</Project>
